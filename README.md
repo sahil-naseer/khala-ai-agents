@@ -1,22 +1,19 @@
 <p align="center">
   <a href="https://khala-ai-agents.pages.dev">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg" />
-      <img src=".github/readme/hero-light.svg" width="100%" alt="Khala AI Agents — Embeddable AI customer support widget" />
-    </picture>
+    <img src=".github/readme/hero.svg" width="100%" alt="Khala AI Agents — Embeddable AI customer support widget" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://khala-ai-agents.pages.dev"><img src="https://img.shields.io/badge/LIVE_DEMO-khala--ai--agents.pages.dev-0284c7?style=for-the-badge&labelColor=0f172a" alt="Live Demo" /></a>
+  <a href="https://khala-ai-agents.pages.dev"><img src="https://img.shields.io/badge/LIVE_DEMO-khala--ai--agents.pages.dev-FFD60A?style=for-the-badge&labelColor=0B0B0B" alt="Live Demo" /></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Plain_JavaScript-0f172a?style=flat-square&logo=javascript&logoColor=38bdf8" alt="Plain JavaScript" />
-  <img src="https://img.shields.io/badge/Web_Components-0f172a?style=flat-square&logo=webcomponentsdotorg&logoColor=38bdf8" alt="Web Components" />
-  <img src="https://img.shields.io/badge/Gemini_API-0f172a?style=flat-square&logo=googlegemini&logoColor=38bdf8" alt="Gemini API" />
-  <img src="https://img.shields.io/badge/Cloudflare_Pages-0f172a?style=flat-square&logo=cloudflare&logoColor=38bdf8" alt="Cloudflare Pages" />
-  <img src="https://img.shields.io/badge/Tests-node%3Atest-0284c7?style=flat-square&labelColor=0f172a" alt="Tests: node:test" />
+  <img src="https://img.shields.io/badge/Plain_JavaScript-0B0B0B?style=flat-square&logo=javascript&logoColor=FFD60A" alt="Plain JavaScript" />
+  <img src="https://img.shields.io/badge/Web_Components-0B0B0B?style=flat-square&logo=webcomponentsdotorg&logoColor=FFD60A" alt="Web Components" />
+  <img src="https://img.shields.io/badge/Gemini_API-0B0B0B?style=flat-square&logo=googlegemini&logoColor=FFD60A" alt="Gemini API" />
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-0B0B0B?style=flat-square&logo=cloudflare&logoColor=FFD60A" alt="Cloudflare Pages" />
+  <img src="https://img.shields.io/badge/Tests-node%3Atest-FFD60A?style=flat-square&labelColor=0B0B0B" alt="Tests: node:test" />
 </p>
 
 # Khala AI Agents
