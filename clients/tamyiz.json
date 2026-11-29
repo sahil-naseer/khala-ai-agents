@@ -2,6 +2,12 @@
   "id": "tamyiz",
   "businessName": "TAMYIZ™",
   "siteUrl": "https://tamyiz.pages.dev",
+  "allowedOrigins": [
+    "https://tamyiz.pages.dev",
+    "https://*.tamyiz.pages.dev",
+    "http://localhost:5173",
+    "http://localhost:8788"
+  ],
   "catalogUrl": "https://tamyiz.pages.dev/api/products",
   "agentName": "Vee",
   "tagline": "INSTANT E-BOOK & ORDER HELP",

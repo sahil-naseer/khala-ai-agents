@@ -1,6 +1,7 @@
 {
   "id": "template-client",
   "businessName": "Acme Store",
+  "allowedOrigins": ["https://www.acmestore.example"],
   "agentName": "Acme Assistant",
   "tagline": "24/7 Customer Support",
   "accentColor": "#059669",
