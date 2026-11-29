@@ -2,13 +2,15 @@ import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import cors from 'cors';
 import {
   loadClientConfig,
   listClients,
   getPublicClientConfig,
   generateAgentReply
 } from './src/agent.js';
+import { isOriginAllowed, publicError } from './src/agent-core.js';
+
+const BLOCKED = 'This website is not allowed to use this assistant.';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,7 +36,30 @@ function createRateLimiter({ windowMs = 60_000, maxRequests = 30 } = {}) {
 export function createApp({ clientsDir } = {}) {
   const app = express();
 
-  app.use(cors());
+  const allowed = (req, client) =>
+    isOriginAllowed(req.get('Origin'), `${req.protocol}://${req.get('host')}`, client);
+
+  // Same rule as functions/api: preflights name no client, so any client may allow them;
+  // each request is then checked against the client it asks for.
+  app.use('/api', async (req, res, next) => {
+    try {
+      res.vary('Origin');
+      const summaries = await listClients(clientsDir);
+      const clients = await Promise.all(summaries.map(({ id }) => loadClientConfig(id, clientsDir)));
+      const ok = clients.some((client) => allowed(req, client));
+      if (ok && req.get('Origin')) {
+        res.set({
+          'Access-Control-Allow-Origin': req.get('Origin'),
+          'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type'
+        });
+      }
+      if (req.method === 'OPTIONS') return res.sendStatus(ok ? 204 : 403);
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
   app.use(express.json({ limit: '64kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
 
@@ -59,6 +84,7 @@ export function createApp({ clientsDir } = {}) {
   app.get('/api/clients/:clientId/config', async (req, res, next) => {
     try {
       const client = await loadClientConfig(req.params.clientId, clientsDir);
+      if (!allowed(req, client)) return res.status(403).json({ error: BLOCKED });
       res.json(getPublicClientConfig(client));
     } catch (err) {
       next(err);
@@ -76,6 +102,7 @@ export function createApp({ clientsDir } = {}) {
       }
 
       const client = await loadClientConfig(clientId, clientsDir);
+      if (!allowed(req, client)) return res.status(403).json({ error: BLOCKED });
       const result = await generateAgentReply({
         client,
         message: message.trim(),
@@ -93,11 +120,11 @@ export function createApp({ clientsDir } = {}) {
   });
 
   app.use((err, _req, res, _next) => {
-    const status = err.statusCode || 500;
+    const { status, message } = publicError(err);
     if (status >= 500) {
       console.error('[server error]', err);
     }
-    res.status(status).json({ error: err.message || 'Internal server error' });
+    res.status(status).json({ error: message });
   });
 
   return app;

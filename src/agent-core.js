@@ -516,3 +516,27 @@ export function stripSelfIntro(text, agentName = 'Vee') {
     .trim();
   return cleaned.length > 0 ? cleaned : text.trim();
 }
+
+/**
+ * Whether a browser page on `origin` may use this client's agent.
+ * Entries in `allowedOrigins` are exact origins, or "https://*.host" for subdomains of host.
+ * Requests without an Origin header (same-origin GETs, scripts) pass: this limits which
+ * websites can use the API. It is not authentication, because a script can send any header.
+ */
+export function isOriginAllowed(origin, selfOrigin, client) {
+  if (!origin || origin === selfOrigin) return true;
+  const allowed = Array.isArray(client?.allowedOrigins) ? client.allowedOrigins : [];
+  return allowed.some((entry) => {
+    if (entry === origin) return true;
+    const wildcard = /^https:\/\/\*\.([a-z0-9.-]+)$/.exec(entry);
+    return Boolean(wildcard)
+      && /^https:\/\/[a-z0-9.-]+$/.test(origin)
+      && origin.endsWith(`.${wildcard[1]}`);
+  });
+}
+
+/** Text that is safe to show a visitor: our own 4xx messages, never an internal or provider error. */
+export function publicError(err) {
+  const status = err?.statusCode >= 400 && err?.statusCode < 500 ? err.statusCode : 500;
+  return { status, message: status < 500 ? err.message : 'Internal server error' };
+}

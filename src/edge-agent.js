@@ -92,10 +92,9 @@ export async function generateEdgeReply({ client, message, history = [], env = {
         const errBody = await res.text().catch(() => '');
         const err = new Error(`Gemini HTTP ${res.status}: ${errBody}`);
         err.statusCode = res.status;
-        if (res.status === 400 || res.status === 401 || res.status === 403) {
-          throw err;
-        }
         lastError = err;
+        // A bad key or request fails the same way on every model: use the FAQ answer instead.
+        if (res.status === 400 || res.status === 401 || res.status === 403) break;
         continue;
       }
 
@@ -114,9 +113,6 @@ export async function generateEdgeReply({ client, message, history = [], env = {
         };
       }
     } catch (err) {
-      if (err?.statusCode === 400 || err?.statusCode === 401 || err?.statusCode === 403) {
-        throw err;
-      }
       lastError = err;
     }
   }

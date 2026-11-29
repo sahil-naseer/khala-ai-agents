@@ -31,4 +31,6 @@ Add this line before `</body>`:
 
 1. Copy `templates/template-client.json` to `clients/<customer-id>.json` (lowercase letters, numbers, hyphens).
 2. Customize `businessName`, `agentName`, `accentColor`, `greeting`, `escalation`, and `knowledgeBase.faqs`.
-3. Embed `<script src="https://YOUR-DOMAIN.com/widget.js" data-client="<customer-id>" defer></script>` on their site.
+3. List the customer's websites in `allowedOrigins` (exact origins, or `https://*.example.com` for subdomains). Other websites are refused. This does not stop scripts, so it is not a replacement for rate limits.
+4. For Cloudflare, also import the JSON file in `src/edge-agent.js` and add it to `EDGE_CLIENTS`.
+5. Embed `<script src="https://YOUR-DOMAIN.com/widget.js" data-client="<customer-id>" defer></script>` on their site.

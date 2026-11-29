@@ -128,9 +128,8 @@ export async function generateAgentReply({ client, message, history = [] }) {
     } catch (err) {
       lastError = err;
       const status = err?.status || err?.statusCode;
-      if (status === 400 || status === 401 || status === 403) {
-        throw err;
-      }
+      // A bad key or request fails the same way on every model: use the FAQ answer instead.
+      if (status === 400 || status === 401 || status === 403) break;
     }
   }
 
