@@ -1,36 +1,102 @@
-# Khala AI Agents (Tamyiz & Multi-Client Support Widget)
+# Khala AI Agents
 
-An embeddable 24/7 AI Customer Support Agent platform built with Node.js, Express, Web Components (Shadow DOM), and the Google Gemini API (`@google/genai`).
+An embeddable customer support assistant. One script tag adds a chat widget that answers from a business's own knowledge base. It runs on the [TAMYIZ](https://tamyiz.pages.dev) shop as **Vee**.
 
-Built first for **Tamyiz**, and structured so you can onboard and sell AI support agents to paying clients by adding a single JSON file per client.
+[Live demo](https://khala-ai-agents.pages.dev)
 
-## Quick Start
+## The problem
 
-1. Copy `.env.example` to `.env` and add your Gemini API key:
-   ```sh
-   cp .env.example .env
-   ```
-   *(If you don't add a key yet, the server runs in **Demo Mode** using your client's FAQ knowledge base.)*
+A small shop gets the same questions at all hours, and a general chatbot invents prices and policies. Khala gives the model only that business's FAQs, policies and product list, and still answers from the FAQs when the model is unavailable.
 
-2. Start the server:
-   ```sh
-   npm start
-   ```
+## How it answers
 
-3. Open `http://localhost:3000` in your browser to test the **Tamyiz** chat widget and copy the 1-line embed script.
+```mermaid
+flowchart TB
+  W[Chat widget<br/>Web Component] --> A[Chat API]
+  A --> O{Website<br/>allowed?}
+  O -- no --> X[403]
+  O -- yes --> Q{Exact FAQ?}
+  Q -- yes --> R[Instant answer]
+  Q -- no --> G[Gemini, with FAQs<br/>and product list]
+  G -- answer --> R2[Reply]
+  G -- unavailable --> F[Closest FAQ]
+```
 
-## Embed on Tamyiz (or any website)
+Without a Gemini key, it runs in demo mode and answers from the FAQs only.
 
-Add this line before `</body>`:
+## Features
+
+- A Web Component in Shadow DOM, so the site's styles and the widget's do not clash
+- Several Gemini models tried in turn, each with a 5 second limit
+- Product list read from the client's own API
+- Keyboard, phone and offline states, and an optional guided tour of the page
+- One JSON file per client
+
+## Technology
+
+Plain JavaScript. The same logic (`src/agent-core.js`) runs on Cloudflare Pages Functions (`functions/`) and on Express (`server.js`). Tests use Node's test runner.
+
+## Run it locally
+
+Needs Node 22 or newer.
+
+```bash
+git clone https://github.com/sahil-naseer/khala-ai-agents.git
+cd khala-ai-agents
+npm install
+cp .env.example .env
+npm start
+```
+
+Open http://localhost:3000. Run the tests with `npm test`.
+
+| Setting | Used for | Needed |
+| :-- | :-- | :-- |
+| `GEMINI_API_KEY` | Model answers. Leave the placeholder for demo mode | Optional |
+| `GEMINI_MODEL` | Model to try first | Optional |
+| `PORT` | Local server port, default 3000 | Optional |
+
+## Add it to a website
 
 ```html
 <script src="https://YOUR-DOMAIN.com/widget.js" data-client="tamyiz" defer></script>
 ```
 
-## Onboard a New Customer
+The website must be listed in that client's `allowedOrigins`.
 
-1. Copy `templates/template-client.json` to `clients/<customer-id>.json` (lowercase letters, numbers, hyphens).
-2. Customize `businessName`, `agentName`, `accentColor`, `greeting`, `escalation`, and `knowledgeBase.faqs`.
-3. List the customer's websites in `allowedOrigins` (exact origins, or `https://*.example.com` for subdomains). Other websites are refused. This does not stop scripts, so it is not a replacement for rate limits.
-4. For Cloudflare, also import the JSON file in `src/edge-agent.js` and add it to `EDGE_CLIENTS`.
-5. Embed `<script src="https://YOUR-DOMAIN.com/widget.js" data-client="<customer-id>" defer></script>` on their site.
+## Add a client
+
+1. Copy `templates/template-client.json` to `clients/<client-id>.json` (lowercase letters, numbers, hyphens).
+2. Fill in the name, greeting, escalation contact and `knowledgeBase.faqs`.
+3. List its websites in `allowedOrigins`: exact origins, or `https://*.example.com` for subdomains.
+4. For Cloudflare, import the file in `src/edge-agent.js` and add it to `EDGE_CLIENTS`.
+
+Only one client, TAMYIZ, is set up today.
+
+## Security
+
+- Requests from websites that are not listed are refused. This does not stop scripts, which can fake the header
+- 30 chat messages a minute per IP address, counted separately in each Cloudflare isolate
+- Provider errors are never shown to visitors
+- The API key stays on the server
+
+Please report problems through [private vulnerability reporting](https://github.com/sahil-naseer/khala-ai-agents/security/advisories/new).
+
+## Deploy
+
+The Cloudflare Pages project is not connected to Git, so merging does not deploy. From an up-to-date `main`:
+
+```bash
+npx wrangler pages deploy public --project-name khala-ai-agents --branch main
+```
+
+TAMYIZ serves its own copy of `widget.js`, so copy widget changes there too. Cloudflare keeps old deployments online at their own addresses: after a security fix, delete them.
+
+## Roadmap
+
+- Rate limits shared across Cloudflare isolates
+- Load clients on Cloudflare without a code change
+
+## License
+
+No license. The code is public to read; all rights are reserved.
