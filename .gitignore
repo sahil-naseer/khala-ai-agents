@@ -2,3 +2,27 @@ node_modules/
 .env
 .DS_Store
 .wrangler/
+
+# Secrets, local data and machine files
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+.ssh/
+.claude/settings.local.json
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.sqlite
+*.sqlite3
+*.db
