@@ -11,7 +11,7 @@ A small shop gets the same questions at all hours, and a general chatbot invents
 ## How it answers
 
 ```mermaid
-flowchart LR
+flowchart TB
   W[Chat widget<br/>Web Component] --> A[Chat API]
   A --> O{Website<br/>allowed?}
   O -- no --> X[403]
