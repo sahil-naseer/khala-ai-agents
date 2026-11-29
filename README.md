@@ -1,8 +1,27 @@
+<p align="center">
+  <a href="https://khala-ai-agents.pages.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg" />
+      <img src=".github/readme/hero-light.svg" width="100%" alt="Khala AI Agents — Embeddable AI customer support widget" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://khala-ai-agents.pages.dev"><img src="https://img.shields.io/badge/LIVE_DEMO-khala--ai--agents.pages.dev-0284c7?style=for-the-badge&labelColor=0f172a" alt="Live Demo" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Plain_JavaScript-0f172a?style=flat-square&logo=javascript&logoColor=38bdf8" alt="Plain JavaScript" />
+  <img src="https://img.shields.io/badge/Web_Components-0f172a?style=flat-square&logo=webcomponentsdotorg&logoColor=38bdf8" alt="Web Components" />
+  <img src="https://img.shields.io/badge/Gemini_API-0f172a?style=flat-square&logo=googlegemini&logoColor=38bdf8" alt="Gemini API" />
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-0f172a?style=flat-square&logo=cloudflare&logoColor=38bdf8" alt="Cloudflare Pages" />
+  <img src="https://img.shields.io/badge/Tests-node%3Atest-0284c7?style=flat-square&labelColor=0f172a" alt="Tests: node:test" />
+</p>
+
 # Khala AI Agents
 
 An embeddable customer support assistant. One script tag adds a chat widget that answers from a business's own knowledge base. It runs on the [TAMYIZ](https://tamyiz.pages.dev) shop as **Vee**.
-
-[Live demo](https://khala-ai-agents.pages.dev)
 
 ## The problem
 
