@@ -1,8 +1,8 @@
-<p align="center">
-  <a href="https://khala-ai-agents.pages.dev">
-    <img src=".github/readme/hero.svg" width="100%" alt="Khala AI Agents — Embeddable AI customer support widget" />
-  </a>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/readme/header-light.svg" />
+  <img src=".github/readme/header-light.svg" width="100%" alt="Khala AI Agents: An embeddable AI support assistant, live on TAMYIZ as Vee." />
+</picture>
 
 <p align="center">
   <a href="https://khala-ai-agents.pages.dev"><img src="https://img.shields.io/badge/LIVE_DEMO-khala--ai--agents.pages.dev-FFD60A?style=for-the-badge&labelColor=0B0B0B" alt="Live Demo" /></a>
